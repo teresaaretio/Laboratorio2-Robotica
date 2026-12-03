@@ -1,0 +1,64 @@
+def secuencia_4():
+  global _hidden_verificationVariable=0
+  set_gravity([0.0, 0.0, 9.82])
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_target_payload(0.000000, [0.000000, 0.000000, 0.000000], [0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000])
+  motion_version_set(2)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  set_safety_mode_transition_hardness(1)
+  tool_wrench_limit_disable()
+  # begin: URCap Installation Node
+  #   Source: Remote TCP & Toolpath, 1.7.0, Universal Robots A/S
+  #   Type: Remote TCP & Toolpath
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: External Control, 1.0.6, FZI Research Center for Information Technology
+  #   Type: External Control
+  # end: URCap Installation Node
+  step_count_adb38e7e_bb37_42f8_8b51_39667a6fb979 = 0.0
+  thread Step_Counter_Thread_49a6b8c8_ace3_4fc3_ac11_8f8399efed58():
+    while (True):
+      step_count_adb38e7e_bb37_42f8_8b51_39667a6fb979 = step_count_adb38e7e_bb37_42f8_8b51_39667a6fb979 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_49a6b8c8_ace3_4fc3_ac11_8f8399efed58()
+  global Inicio_p=p[-.134988674411, -.204569618839, .609015873487, .026917143631, -2.294552684228, 2.111327610868]
+  global Inicio_q=[-1.6006999999999998, -1.364394757586271, -1.0522679094348764, -0.8079999999999998, 1.5951, -0.030999999999999694]
+  global P1_p=p[.339579511940, -.417789099524, .397227365759, 1.619403684017, -.903839704573, 1.680986519529]
+  global P1_q=[-0.5743876432837389, -2.814385106844915, 0.06156402437250479, -0.3777063333334816, 1.1787000000000338, -1.5234013333332648]
+  global P2_p=p[.461701795354, .140489448196, .509180971017, -2.139298452620, -.247140163102, -2.016849424427]
+  global P2_q=[0.6470619157087552, -2.487709096007248, -0.003276925380594875, -0.7110013333335488, 1.1787000000000338, -1.5234013333332648]
+  global P3_p=p[.300344313089, -.325962047970, .280843642618, 1.619846787658, -.996707893429, 1.178833051179]
+  global P3_q=[-0.34568110560837795, -2.2227206344013277, -1.5797648582016581, 0.37354499730319896, 0.6402041582572933, -1.53108827557333]
+  global P4_p=p[-.174135533235, -.311990041756, .486866736705, -.062357798138, .172016592514, -2.442554924140]
+  global P4_q=[0.6470619157087552, -0.12370208106222869, -1.444299600873988, -0.009546666666942372, 1.430300000000034, -1.5234013333332648]
+  while (True):
+    $ 2 "Robot Program"
+    $ 3 "MoveL"
+    $ 4 "Inicio" "breakAfter"
+    movel(Inicio_p, a=1.2, v=0.25)
+    $ 5 "P1" "breakAfter"
+    movel(P1_p, a=1.2, v=0.25)
+    $ 6 "P2" "breakAfter"
+    movel(P2_p, a=1.2, v=0.25)
+    $ 7 "P3" "breakAfter"
+    movel(P3_p, a=1.2, v=0.25)
+    $ 8 "MoveJ"
+    $ 9 "P4" "breakAfter"
+    movej(get_inverse_kin(P4_p, qnear=P4_q), a=1.3962634015954636, v=1.0471975511965976)
+    $ 10 "Inicio" "breakAfter"
+    movej(get_inverse_kin(Inicio_p, qnear=Inicio_q), a=1.3962634015954636, v=1.0471975511965976)
+  end
+end

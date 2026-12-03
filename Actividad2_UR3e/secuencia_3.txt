@@ -1,0 +1,10 @@
+ Program
+   Variables Setup
+   Robot Program
+     MoveJ
+       Inicio
+       P1
+       P2
+       P3
+       P4
+       Inicio
