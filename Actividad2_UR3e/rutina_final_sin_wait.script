@@ -1,0 +1,60 @@
+def rutina_final_sin_wait():
+  global _hidden_verificationVariable=0
+  step_count_79b25542_0aa8_427f_a50b_a6405f25c2d7 = 0.0
+  thread Step_Counter_Thread_2808fa32_d170_46ab_932e_830a2964cc8c():
+    while (True):
+      step_count_79b25542_0aa8_427f_a50b_a6405f25c2d7 = step_count_79b25542_0aa8_427f_a50b_a6405f25c2d7 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_2808fa32_d170_46ab_932e_830a2964cc8c()
+  set_gravity([0.0, 0.0, 9.82])
+  set_tcp(p[0.0,0.0,0.0,0.0,0.0,0.0])
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 0)
+  set_analog_outputdomain(1, 0)
+  set_input_actions_to_default()
+  motion_version_set(2)
+  tool_wrench_limit_disable()
+  set_target_payload(0.000000, [0.000000, 0.000000, 0.000000], [0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000])
+  set_safety_mode_transition_hardness(1)
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  # begin: URCap Installation Node
+  #   Source: Remote TCP & Toolpath, 1.7.0, Universal Robots A/S
+  #   Type: Remote TCP & Toolpath
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: External Control, 1.0.6, FZI Research Center for Information Technology
+  #   Type: External Control
+  # end: URCap Installation Node
+  global Inicio_p=p[-.134988674411, -.204569618839, .609015873487, .026917143631, -2.294552684228, 2.111327610868]
+  global Inicio_q=[-1.6006999999999998, -1.364394757586271, -1.0522679094348764, -0.8079999999999998, 1.5951, -0.030999999999999694]
+  global Aproximacion_p=p[.300344301514, -.325962037507, .380843633746, 1.619846787097, -.996707892396, 1.178833052390]
+  global Aproximacion_q=[-0.3456810882136449, -2.039309800199872, -1.3611193152331809, -0.028511384318411385, 0.6402041420043479, -1.5310882690715273]
+  global Trabajo_p=p[.300344313089, -.325962047970, .280843642618, 1.619846787658, -.996707893429, 1.178833051179]
+  global Trabajo_q=[-0.34568110560837795, -2.2227206344013277, -1.5797648582016581, 0.37354499730319896, 0.6402041582572933, -1.53108827557333]
+  global Retirada_p=p[.300344301514, -.325962037507, .380843633746, 1.619846787097, -.996707892396, 1.178833052390]
+  global Retirada_q=[-0.3456810882136449, -2.039309800199872, -1.3611193152331809, -0.028511384318411385, 0.6402041420043479, -1.5310882690715273]
+  $ 2 "Robot Program"
+  $ 3 "MoveJ"
+  $ 4 "Inicio" "breakAfter"
+  movej(get_inverse_kin(Inicio_p, qnear=Inicio_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ 5 "Aproximacion" "breakAfter"
+  movej(get_inverse_kin(Aproximacion_p, qnear=Aproximacion_q), a=1.3962634015954636, v=1.0471975511965976)
+  $ 6 "MoveL"
+  $ 7 "Trabajo" "breakAfter"
+  movel(Trabajo_p, a=1.2, v=0.1)
+  $ 8 "MoveL"
+  $ 9 "Retirada" "breakAfter"
+  movel(Retirada_p, a=1.2, v=0.1)
+  $ 10 "MoveJ"
+  $ 11 "Inicio" "breakAfter"
+  movej(get_inverse_kin(Inicio_p, qnear=Inicio_q), a=1.3962634015954636, v=1.0471975511965976)
+end

@@ -1,0 +1,12 @@
+ Program
+   Variables Setup
+   Robot Program
+     MoveJ
+       Inicio
+       Aproximacion
+     MoveL
+       Trabajo
+     MoveL
+       Retirada
+     MoveJ
+       Inicio

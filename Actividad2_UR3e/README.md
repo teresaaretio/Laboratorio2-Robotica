@@ -11,6 +11,13 @@ Programas creados en el Teach Pendant virtual (PolyScope 5.26.3, URSim UR3e) y v
 | `secuencia_6` | 6 | Copia de `secuencia_3` con la velocidad articular reducida a 30 °/s (mismas posiciones) |
 | `rutina_final` | 7 | Rutina combinada: aproximación (MoveJ), bajada lineal (MoveL), operación simulada (Wait 2 s), retirada lineal (MoveL) y regreso a Inicio (MoveJ) |
 
+Programas auxiliares creados durante el desarrollo:
+
+| Programa | Contenido |
+|---|---|
+| `prueba1` | Primera prueba de programación en PolyScope: MoveJ entre dos posiciones (P1 → P2) |
+| `rutina_final_sin_wait` | Versión de `rutina_final` sin el nodo Wait (copia de reserva del punto 7) |
+
 Archivos de cada programa:
 - `.urp`: programa de PolyScope (se abre en el Teach Pendant con **Open... → Program**).
 - `.script`: el programa traducido a URScript, generado por PolyScope.
